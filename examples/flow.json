@@ -1,0 +1,169 @@
+[
+  {
+    "action": "list_lot",
+    "body": {
+      "lot": "春12",
+      "origin": "西岭",
+      "cultivar": "青心",
+      "kilos": 120,
+      "cents_per_kg": 900,
+      "offered": true
+    },
+    "expect": {
+      "kilos": 120
+    }
+  },
+  {
+    "action": "sample",
+    "body": {
+      "probe": "P",
+      "lot": "春12",
+      "minute": 10,
+      "firmware": "pct-v1",
+      "reading": 75.0
+    },
+    "expect": {
+      "pct": 75.0
+    }
+  },
+  {
+    "action": "sample",
+    "body": {
+      "probe": "Q",
+      "lot": "春12",
+      "minute": 10,
+      "firmware": "permille-v2",
+      "reading": 750.0
+    },
+    "expect": {
+      "pct": 75.0
+    }
+  },
+  {
+    "action": "sample",
+    "body": {
+      "probe": "R",
+      "lot": "春12",
+      "minute": 11,
+      "firmware": "v9",
+      "reading": 750.0
+    },
+    "expect": {
+      "quality": "unsupported"
+    }
+  },
+  {
+    "action": "estimate",
+    "body": {
+      "lot": "春12",
+      "minute": 11
+    },
+    "expect": {
+      "trusted": false
+    }
+  },
+  {
+    "action": "compare",
+    "body": {
+      "enquiry": "U",
+      "cultivar": "青心",
+      "origins": [
+        "西岭"
+      ],
+      "dry_kg": 28,
+      "minute": 12
+    },
+    "expect": {
+      "retest": [
+        "春12"
+      ]
+    }
+  },
+  {
+    "action": "bid",
+    "body": {
+      "bid_id": "B",
+      "enquiry": "U",
+      "lot": "春12",
+      "minute": 13
+    },
+    "error": "not_priced"
+  },
+  {
+    "action": "sample",
+    "body": {
+      "probe": "R",
+      "lot": "春12",
+      "minute": 14,
+      "firmware": "pct-v1",
+      "reading": 74.5
+    },
+    "expect": {
+      "quality": "ok"
+    }
+  },
+  {
+    "action": "estimate",
+    "body": {
+      "lot": "春12",
+      "minute": 14
+    },
+    "expect": {
+      "upper_pct": 75.0
+    }
+  },
+  {
+    "action": "compare",
+    "body": {
+      "enquiry": "V",
+      "cultivar": "青心",
+      "origins": [
+        "西岭"
+      ],
+      "dry_kg": 28,
+      "minute": 15
+    },
+    "expect": {
+      "costs": {
+        "春12": 3600
+      }
+    }
+  },
+  {
+    "action": "bid",
+    "body": {
+      "bid_id": "C",
+      "enquiry": "V",
+      "lot": "春12",
+      "minute": 25
+    },
+    "error": "quote_expired"
+  },
+  {
+    "action": "bid",
+    "body": {
+      "bid_id": "D",
+      "enquiry": "V",
+      "lot": "春12",
+      "minute": 16
+    },
+    "expect": {
+      "dry_unit_cents": 3600
+    }
+  },
+  {
+    "action": "compare",
+    "body": {
+      "enquiry": "W",
+      "cultivar": "青心",
+      "origins": [
+        "西岭"
+      ],
+      "dry_kg": 28,
+      "minute": 17
+    },
+    "expect": {
+      "ordered_lots": []
+    }
+  }
+]
